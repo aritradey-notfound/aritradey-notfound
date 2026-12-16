@@ -34,23 +34,20 @@ jobs:
         run: |
           python -m pip install Pillow
           python - <<'PY'
-          from PIL import Image, ImageDraw
+          from PIL import Image, ImageDraw, ImageOps
+          from io import BytesIO
+          from urllib.request import urlopen
           import random
 
           size = 96
+          avatar_url = "https://avatars.githubusercontent.com/u/332414550?v=4"
+          with urlopen(avatar_url, timeout=20) as response:
+              avatar = Image.open(BytesIO(response.read())).convert("RGB")
+          avatar = ImageOps.fit(avatar, (size, size), centering=(0.5, 0.45))
+          mask = Image.new("L", (size, size), 0)
+          ImageDraw.Draw(mask).ellipse((1, 1, size - 2, size - 2), fill=255)
           final = Image.new("RGB", (size, size), "#111329")
-          draw = ImageDraw.Draw(final)
-          draw.ellipse((5, 5, 91, 91), fill="#7153dc")
-          # Hair and head
-          draw.ellipse((29, 18, 67, 59), fill="#f4efff")
-          draw.pieslice((27, 14, 69, 54), 180, 360, fill="#30264f")
-          # Face details
-          draw.rectangle((38, 39, 41, 42), fill="#20203a")
-          draw.rectangle((55, 39, 58, 42), fill="#20203a")
-          draw.rectangle((45, 49, 51, 51), fill="#d880a8")
-          # Shoulders and shirt
-          draw.ellipse((19, 56, 77, 102), fill="#42c7bd")
-          draw.rectangle((43, 57, 53, 66), fill="#f4efff")
+          final.paste(avatar, (0, 0), mask)
 
           tiles = [(x, y) for y in range(0, size, 12) for x in range(0, size, 12)]
           random.Random(42).shuffle(tiles)

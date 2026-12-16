@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/aritradey-notfound/aritradey-notfound/output/profile-pixel-transition.gif" width="128" alt="Animated pixel-block avatar">
+  <img src="https://raw.githubusercontent.com/aritradey-notfound/aritradey-notfound/output/profile-pixel-transition.gif" width="128" alt="Pixel-block transition animation of my GitHub profile picture">
   <h1>Hi, I'm Aritra 👋</h1>
   <p>I'm learning by building useful web apps, APIs, and AI-powered tools.</p>
   <p>
